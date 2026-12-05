@@ -1,0 +1,12 @@
+# FATHER Security Academy: protect source video, local audio and transcripts.
+docs/school/media/**/*.mp4
+docs/school/media/**/*.mov
+docs/school/media/**/*.mkv
+docs/school/media/**/*.wav
+docs/school/media/**/*.mp3
+docs/school/media/**/*TRANSCRIPT_MACHINE_UNVERIFIED*.txt
+docs/school/media/**/*SUBTITLES_MACHINE_UNVERIFIED*.srt
+docs/school/media/**/*ASR_PROVENANCE*.txt
+# Machine-local caches.
+__pycache__/
+*.pyc
