@@ -1,0 +1,19 @@
+test_approval_gate (test_agent.AgentTests.test_approval_gate) ... ok
+test_authored_demo_fixture_against_oracle (test_agent.AgentTests.test_authored_demo_fixture_against_oracle) ... ok
+test_docker_command_isolation (test_agent.AgentTests.test_docker_command_isolation) ... ok
+test_fabricated_source (test_agent.AgentTests.test_fabricated_source) ... ok
+test_invalid_contract (test_agent.AgentTests.test_invalid_contract) ... ok
+test_no_oracle_leak_and_candidate (test_agent.AgentTests.test_no_oracle_leak_and_candidate) ... ok
+test_no_source (test_agent.AgentTests.test_no_source) ... ok
+test_oracle_independent_fixture (test_agent.AgentTests.test_oracle_independent_fixture) ... ok
+test_public_reviewed_retrieval (test_agent.AgentTests.test_public_reviewed_retrieval) ... ok
+test_tamper_design (test_agent.AgentTests.test_tamper_design) ... ok
+test_tamper_oracle (test_agent.AgentTests.test_tamper_oracle) ... ok
+test_tampered_code (test_agent.AgentTests.test_tampered_code) ... ok
+test_uncovered_requirement (test_agent.AgentTests.test_uncovered_requirement) ... ok
+test_untrusted_source_not_executed (test_agent.AgentTests.test_untrusted_source_not_executed) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.012s
+
+OK
