@@ -1,0 +1,35 @@
+[
+  {
+    "id": "LAB-ASM-01",
+    "title": "Лабораторная спецификация нижней границы",
+    "locator": "CODEX-MATH-001 / LAB-BINARY-001",
+    "origin": "Авторская инженерная карточка проекта, не извлечение из книги",
+    "review": "reviewed",
+    "acl": "public",
+    "keywords": "binary search lower bound sorted array invariant алгоритм бинарный поиск",
+    "claim": "Для отсортированного массива нижняя граница — минимальная позиция с элементом не меньше target (либо n). Полуинтервал кандидатов с началом 0 и концом n сужается примерно вдвое. Проверка равенства в найденной позиции отличает отсутствие.",
+    "limitations": "Вход должен быть отсортирован. Не доказывает корректность реализации; требуется ревью. Статус reviewed означает включение в авторский лабораторный набор, не независимую экспертизу."
+  },
+  {
+    "id": "PY310-BISECT",
+    "title": "Python 3.10 — bisect",
+    "locator": "bisect_left, https://docs.python.org/3.10/library/bisect.html#bisect.bisect_left",
+    "origin": "Официальная документация Python, проверен раздел bisect_left",
+    "review": "reviewed",
+    "acl": "public",
+    "keywords": "binary search lower bound sorted array bisect_left алгоритм бинарный поиск",
+    "claim": "bisect_left возвращает точку вставки перед существующими равными элементами; слева значения меньше цели, справа не меньше.",
+    "limitations": "Только отсортированные данные; для поиска совпадения после получения индекса требуется проверка границ и равенства."
+  },
+  {
+    "id": "LAB-UNVERIFIED-01",
+    "title": "Кормен — Introduction to Algorithms",
+    "locator": "",
+    "origin": "Кандидат библиографии",
+    "review": "candidate",
+    "acl": "public",
+    "keywords": "binary search algorithms",
+    "claim": "Не извлечено",
+    "limitations": "Нет проверенного локатора"
+  }
+]
