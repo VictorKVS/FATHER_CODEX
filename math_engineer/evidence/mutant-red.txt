@@ -1,0 +1,23 @@
+test_oracle (__main__.Mutant.test_oracle) ... 
+  test_oracle (__main__.Mutant.test_oracle) (case='T-duplicate') ... FAIL
+  test_oracle (__main__.Mutant.test_oracle) (case='T-all') ... FAIL
+
+======================================================================
+FAIL: test_oracle (__main__.Mutant.test_oracle) (case='T-duplicate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<stdin>", line 10, in test_oracle
+AssertionError: 3 != 1
+
+======================================================================
+FAIL: test_oracle (__main__.Mutant.test_oracle) (case='T-all')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<stdin>", line 10, in test_oracle
+AssertionError: 3 != 0
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=2)
+Actual exit status: 1
