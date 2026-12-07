@@ -1,0 +1,12 @@
+REVIEW_REQUIRED. Review task, cases, design and sources. Approval SHA-256: 9dc63edf08c075bdc1e9a04ee8934f7db7829a5dcb22b314222bf03011d5a53a
+{
+  "approved_plan_sha256": "9dc63edf08c075bdc1e9a04ee8934f7db7829a5dcb22b314222bf03011d5a53a",
+  "brain": "demo:authored-fixture",
+  "candidate_sha256": "3a0f6523cce7feb04250b30fcc1cba61ecf5855a5b472be999e001f3e08ae063",
+  "qualification": "NOT_QUALIFIED",
+  "verification": "NOT_RUN"
+}
+
+Python 3.12.16
+The approval hash was passed programmatically for this smoke test, not by a human reviewer.
+Trusted Demo fixture tested in unittest only. Real model / Docker / POLYGON: NOT_RUN.
