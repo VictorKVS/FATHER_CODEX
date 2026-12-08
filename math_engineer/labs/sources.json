@@ -1,0 +1,101 @@
+[
+  {
+    "id": "LAB-ASM-01",
+    "title": "Лабораторная спецификация нижней границы",
+    "locator": "CODEX-MATH-001 / LAB-BINARY-001",
+    "origin": "Авторская инженерная карточка проекта, не извлечение из книги",
+    "review": "reviewed",
+    "acl": "public",
+    "keywords": "binary search lower bound sorted array invariant алгоритм бинарный поиск",
+    "claim": "Для отсортированного массива нижняя граница — минимальная позиция с элементом не меньше target (либо n). Полуинтервал кандидатов с началом 0 и концом n сужается примерно вдвое. Проверка равенства в найденной позиции отличает отсутствие.",
+    "limitations": "Вход должен быть отсортирован. Не доказывает корректность реализации; требуется ревью. Статус reviewed означает включение в авторский лабораторный набор, не независимую экспертизу."
+  },
+  {
+    "id": "PY310-BISECT",
+    "title": "Python 3.10 — bisect",
+    "locator": "bisect_left, https://docs.python.org/3.10/library/bisect.html#bisect.bisect_left",
+    "origin": "Официальная документация Python, проверен раздел bisect_left",
+    "review": "reviewed",
+    "acl": "public",
+    "keywords": "binary search lower bound sorted array bisect_left алгоритм бинарный поиск",
+    "claim": "bisect_left возвращает точку вставки перед существующими равными элементами; слева значения меньше цели, справа не меньше.",
+    "limitations": "Только отсортированные данные; для поиска совпадения после получения индекса требуется проверка границ и равенства."
+  },
+  {
+    "id": "LAB-UNVERIFIED-01",
+    "title": "Кормен — Introduction to Algorithms",
+    "locator": "",
+    "origin": "Кандидат библиографии",
+    "review": "candidate",
+    "acl": "public",
+    "keywords": "binary search algorithms",
+    "claim": "Не извлечено",
+    "limitations": "Нет проверенного локатора"
+  },
+  {
+    "id": "LAB-DEDUP-01",
+    "title": "Инвариант устойчивой дедупликации",
+    "locator": "LAB-DEDUP-002 / R2-R3",
+    "origin": "Авторская математическая карточка, не извлечена из книги",
+    "keywords": "stable deduplicate first occurrence order membership",
+    "claim": "После обработки префикса выход содержит ровно первые вхождения всех различных строк префикса, а множество seen равно множеству этих строк. При новом элементе добавить в оба; при повторе ничего не менять.",
+    "limitations": "Ожидаемая, не гарантированная худшая сложность хеш-таблицы. Строки учитываются по стоимости хеширования.",
+    "review": "reviewed",
+    "acl": "public"
+  },
+  {
+    "id": "LAB-BFS-01",
+    "title": "Инвариант BFS",
+    "locator": "LAB-BFS-003 / R2-R3",
+    "origin": "Авторская математическая карточка, не извлечена из книги",
+    "keywords": "bfs shortest distance directed unweighted graph deque queue",
+    "claim": "Очередь хранит открытые вершины в неубывающем порядке расстояния. Пометка при добавлении исключает повторную обработку. По индукции по длине пути первое открытие вершины даёт минимальное расстояние.",
+    "limitations": "Только невзвешенный граф; недостижимые вершины не открываются.",
+    "review": "reviewed",
+    "acl": "public"
+  },
+  {
+    "id": "PY310-DEQUE",
+    "title": "Python 3.10 — collections.deque",
+    "locator": "https://docs.python.org/3.10/library/collections.html#collections.deque",
+    "origin": "Официальная документация Python, раздел deque",
+    "keywords": "bfs deque queue append popleft",
+    "claim": "Добавление и извлечение с концов deque имеют приблизительно постоянную сложность; удаление первого элемента list требует сдвига.",
+    "limitations": "Не доказательство корректности BFS.",
+    "review": "reviewed",
+    "acl": "public"
+  },
+  {
+    "id": "LAB-UNION-01",
+    "title": "Инвариант слияния интервалов",
+    "locator": "LAB-UNION-004 / R2-R3",
+    "origin": "Авторская математическая карточка, не извлечена из книги",
+    "keywords": "interval union sort merge overlap endpoint",
+    "claim": "После сортировки по левому концу выход содержит полное объединение обработанного префикса. Если начало нового интервала не больше правого конца последнего, расширить его; иначе добавить новый интервал.",
+    "limitations": "Используется семантика замкнутых вещественных интервалов; смежные целые точки не считаются соприкосновением.",
+    "review": "reviewed",
+    "acl": "public"
+  },
+  {
+    "id": "PY310-SORT",
+    "title": "Python 3.10 — Sorting HOW TO",
+    "locator": "https://docs.python.org/3.10/howto/sorting.html",
+    "origin": "Официальная документация Python",
+    "keywords": "interval union sort sorted key",
+    "claim": "sorted возвращает отсортированный список и допускает функцию ключа; исходный список не сортируется на месте.",
+    "limitations": "Не обеспечивает копирования вложенных элементов; при формировании результата нельзя мутировать вход.",
+    "review": "reviewed",
+    "acl": "public"
+  },
+  {
+    "id": "PY310-HASH",
+    "title": "Python 3.10 — hashlib",
+    "locator": "https://docs.python.org/3.10/library/hashlib.html#hash.update",
+    "origin": "Официальная документация Python, update/hexdigest",
+    "keywords": "sha256 hashlib hex chunks digest integrity incremental",
+    "claim": "Последовательные update обрабатывают байты в том же порядке, что единый update конкатенации. hexdigest возвращает строковое шестнадцатеричное представление.",
+    "limitations": "Дайджест не доказывает авторство или подлинность; сравнение ожидаемого хеша требует доверенного источника.",
+    "review": "reviewed",
+    "acl": "public"
+  }
+]
