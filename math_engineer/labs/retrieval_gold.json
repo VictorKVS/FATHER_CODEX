@@ -1,0 +1,7 @@
+[
+{"query":"binary search lower bound sorted array invariant алгоритм бинарный поиск","relevant":["LAB-ASM-01","PY310-BISECT"]},
+{"query":"stable deduplicate first occurrence order membership","relevant":["LAB-DEDUP-01"]},
+{"query":"bfs shortest distance directed unweighted graph deque queue","relevant":["LAB-BFS-01","PY310-DEQUE"]},
+{"query":"interval union sort merge overlap endpoint","relevant":["LAB-UNION-01","PY310-SORT"]},
+{"query":"sha256 hashlib hex chunks digest integrity incremental","relevant":["PY310-HASH"]}
+]
