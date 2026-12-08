@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parent
 MAX_BYTES = 512 * 1024
 MAX_REPLY = 256 * 1024
 PLAN_FILES = ("task.json", "cases.json", "sources.json", "design.json", "system.txt", "plan-meta.json")
+MODES = ("plain", "prompt", "rag")
+PLAIN_SYSTEM = "Ты программист Python. Выполни контракт задачи. Не выдумывай источники или результаты испытаний. Код только solve, без I/O, сети и побочных эффектов. Возвращай JSON заданной структуры."
 DESIGN_FIELDS = ("specification", "preconditions", "postconditions", "invariant",
                  "termination", "alternatives", "selected_algorithm", "complexity",
                  "architecture", "requirement_trace", "limitations", "source_ids")
@@ -137,6 +139,29 @@ class Ollama:
         self.model = model
         self.name = "ollama:" + model
         self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+        self.last_metrics: dict = {}
+
+    def local_json(self, path: str) -> dict:
+        if path not in ("/api/tags", "/api/version"):
+            raise ValueError("Endpoint denied")
+        with self.opener.open("http://127.0.0.1:11434" + path, timeout=15) as response:
+            raw = response.read(MAX_REPLY + 1)
+        if len(raw) > MAX_REPLY:
+            raise ValueError("Metadata response too large")
+        return json.loads(raw)
+
+    def identity(self) -> dict:
+        name = self.model if ":" in self.model.rsplit("/",1)[-1] else self.model + ":latest"
+        records = [m for m in self.local_json("/api/tags")["models"] if m.get("name") == name]
+        if len(records) != 1:
+            raise ValueError("Model must already be installed and uniquely identified")
+        digest = records[0].get("digest", "")
+        version = self.local_json("/api/version").get("version")
+        if not re.fullmatch(r"(?:sha256:)?[a-f0-9]{64}", digest) or not nonempty(version):
+            raise ValueError("Model identity unavailable")
+        return {"model":name,"digest":digest.removeprefix("sha256:"),"ollama_version":version,
+                "options":{"temperature":0,"num_predict":4096,"num_ctx":8192}}
+
 
     def request(self, payload: dict, instruction: str) -> dict:
         system = payload["system"]
@@ -155,6 +180,9 @@ class Ollama:
         if len(raw) > MAX_REPLY:
             raise ValueError("Model response too large")
         answer = json.loads(raw)
+        self.last_metrics = {k:answer[k] for k in ("total_duration","load_duration","prompt_eval_count",
+                            "prompt_eval_duration","eval_count","eval_duration")
+                             if type(answer.get(k)) is int and answer[k]>=0}
         if answer.get("done") is not True:
             raise ValueError("Incomplete model response")
         result = json.loads(answer["message"]["content"])
@@ -207,13 +235,13 @@ class Demo:
 """}
 
 
-def check_design(design: dict, cards: list[dict]) -> None:
+def check_design(design: dict, cards: list[dict], require_source: bool = True) -> None:
     if not isinstance(design, dict) or set(design) != set(DESIGN_FIELDS):
         raise ValueError("Invalid design fields")
     if not all(nonempty(design[k]) for k in DESIGN_FIELDS if k != "source_ids"):
         raise ValueError("Incomplete design")
     refs = design["source_ids"]
-    if not isinstance(refs, list) or not refs or not all(nonempty(r) and r in {c["id"] for c in cards} for r in refs):
+    if not isinstance(refs, list) or (require_source and not refs) or (not require_source and refs) or not all(nonempty(r) and r in {c["id"] for c in cards} for r in refs):
         raise ValueError("SOURCE_REQUIRED or unknown source ID")
 
 
@@ -221,17 +249,42 @@ def manifest(run: Path, names: tuple[str, ...]) -> dict:
     return {"files": {name: sha(read_bytes(run/name)) for name in names}}
 
 
-def prepare(run: Path, task: dict, cases: list, cards: list, brain: Brain) -> str:
+def brain_identity(brain: Brain) -> dict | None:
+    method = getattr(brain,"identity",None)
+    return method() if callable(method) else None
+
+
+def experiment_system(mode: str) -> str:
+    if mode not in MODES:
+        raise ValueError("Unknown experiment mode")
+    system = PLAIN_SYSTEM if mode == "plain" else read_bytes(ROOT/"profiles/system.txt").decode()
+    if mode != "rag":
+        system += "\nЭКСПЕРИМЕНТ без источников: source_ids должен быть пуст. Не имитируй доказательства из литературы."
+    return system
+
+
+def prepare(run: Path, task: dict, cases: list, cards: list, brain: Brain, mode: str = "rag") -> str:
     validate(task, cases)
-    selected = retrieve(task["query"], cards)
-    if not selected:
+    if mode not in MODES:
+        raise ValueError("Unknown experiment mode")
+    if mode != "rag" and isinstance(brain, Demo):
+        raise ValueError("Demo is not a model comparison")
+    selected = retrieve(task["query"], cards) if mode == "rag" else []
+    if mode == "rag" and not selected:
         raise ValueError("SOURCE_REQUIRED")
-    system = read_bytes(ROOT/"profiles/system.txt").decode()
+    system = experiment_system(mode)
+    identity = brain_identity(brain)
+    start = time.monotonic()
     design = brain.design({"task": task, "sources": selected, "system": system})
-    check_design(design, selected)
+    elapsed = round(time.monotonic()-start,3)
+    if brain_identity(brain) != identity:
+        raise ValueError("Model identity changed during design")
+    check_design(design, selected, mode == "rag")
     run.mkdir(parents=True, exist_ok=False)
     for name, value in (("task.json",task),("cases.json",cases),("sources.json",selected),
-                        ("design.json",design),("plan-meta.json",{"brain":brain.name,"qualification":"NOT_QUALIFIED"})):
+                        ("design.json",design),("plan-meta.json",{"brain":brain.name,"qualification":"NOT_QUALIFIED",
+                         "mode":mode,"identity":identity,"design_seconds":elapsed,
+                         "design_metrics":getattr(brain,"last_metrics",{})})):
         put_json(run/name, value)
     put(run/"system.txt",system.encode())
     data = encode(manifest(run,PLAN_FILES))
@@ -245,7 +298,10 @@ def verify_plan(run: Path, approved: str) -> dict:
         raise ValueError("Approval mismatch or plan modified")
     task, cases, selected = (read_json(run/name) for name in ("task.json","cases.json","sources.json"))
     validate(task,cases)
-    check_design(read_json(run/"design.json"),selected)
+    mode = read_json(run/"plan-meta.json").get("mode","rag")
+    if mode not in MODES or (mode != "rag" and selected):
+        raise ValueError("Invalid experiment mode/sources")
+    check_design(read_json(run/"design.json"),selected,mode=="rag")
     return task
 
 
@@ -253,11 +309,16 @@ def implement(run: Path, approved: str, brain: Brain) -> dict:
     task = verify_plan(run,approved)
     if (run/"candidate.py").exists() or (run/"candidate-manifest.json").exists():
         raise ValueError("Candidate already exists; use new run")
-    if read_json(run/"plan-meta.json")["brain"] != brain.name:
-        raise ValueError("Brain changed; prepare a new plan")
+    meta = read_json(run/"plan-meta.json")
+    if meta["brain"] != brain.name or meta.get("identity") != brain_identity(brain):
+        raise ValueError("Brain identity changed; prepare a new plan")
+    start = time.monotonic()
     response = brain.code({"task":task,"design":read_json(run/"design.json"),
                            "sources":read_json(run/"sources.json"),
                            "system":read_bytes(run/"system.txt").decode()})
+    elapsed = round(time.monotonic()-start,3)
+    if meta.get("identity") != brain_identity(brain):
+        raise ValueError("Model identity changed during implementation")
     if not isinstance(response, dict) or set(response) != {"code"} or not nonempty(response["code"]):
         raise ValueError("Invalid code response")
     code = response["code"].encode()
@@ -265,7 +326,8 @@ def implement(run: Path, approved: str, brain: Brain) -> dict:
         raise ValueError("Candidate too large")
     put(run/"candidate.py",code)
     result = {"approved_plan_sha256":approved,"candidate_sha256":sha(code),"brain":brain.name,
-              "verification":"NOT_RUN","qualification":"NOT_QUALIFIED"}
+              "verification":"NOT_RUN","qualification":"NOT_QUALIFIED","mode":meta.get("mode","rag"),
+              "identity":meta.get("identity"),"code_seconds":elapsed,"code_metrics":getattr(brain,"last_metrics",{})}
     put_json(run/"candidate-manifest.json",result)
     return result
 
@@ -383,6 +445,7 @@ def main() -> int:
             p.add_argument("--model",default="qwen3:8b")
             p.add_argument("--demo",action="store_true")
         if action=="prepare":
+            p.add_argument("--mode",choices=MODES,default="rag",help="plain/prompt are experimental controls only")
             p.add_argument("--task",type=Path,default=ROOT/"examples/task.json")
             p.add_argument("--cases",type=Path,default=ROOT/"examples/cases.json")
             p.add_argument("--sources",type=Path,default=ROOT/"profiles/sources.json")
@@ -398,7 +461,7 @@ def main() -> int:
             return 0 if report["verification"]=="PASS" else 1
         brain = Demo() if args.demo else Ollama(args.model)
         if args.action=="prepare":
-            digest = prepare(args.run,read_json(args.task),read_json(args.cases),read_json(args.sources),brain)
+            digest = prepare(args.run,read_json(args.task),read_json(args.cases),read_json(args.sources),brain,args.mode)
             print("REVIEW_REQUIRED. Review task, cases, design and sources. Approval SHA-256:",digest)
         else:
             print(encode(implement(args.run,args.approve,brain)).decode())
