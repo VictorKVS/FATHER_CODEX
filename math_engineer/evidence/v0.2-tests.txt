@@ -1,0 +1,28 @@
+test_approval_gate (test_agent.AgentTests.test_approval_gate) ... ok
+test_authored_demo_fixture_against_oracle (test_agent.AgentTests.test_authored_demo_fixture_against_oracle) ... ok
+test_docker_command_isolation (test_agent.AgentTests.test_docker_command_isolation) ... ok
+test_fabricated_source (test_agent.AgentTests.test_fabricated_source) ... ok
+test_invalid_contract (test_agent.AgentTests.test_invalid_contract) ... ok
+test_no_oracle_leak_and_candidate (test_agent.AgentTests.test_no_oracle_leak_and_candidate) ... ok
+test_no_source (test_agent.AgentTests.test_no_source) ... ok
+test_oracle_independent_fixture (test_agent.AgentTests.test_oracle_independent_fixture) ... ok
+test_public_reviewed_retrieval (test_agent.AgentTests.test_public_reviewed_retrieval) ... ok
+test_tamper_design (test_agent.AgentTests.test_tamper_design) ... ok
+test_tamper_oracle (test_agent.AgentTests.test_tamper_oracle) ... ok
+test_tampered_code (test_agent.AgentTests.test_tampered_code) ... ok
+test_uncovered_requirement (test_agent.AgentTests.test_uncovered_requirement) ... ok
+test_untrusted_source_not_executed (test_agent.AgentTests.test_untrusted_source_not_executed) ... ok
+test_catalog_and_sources (test_benchmark.BenchmarkTests.test_catalog_and_sources) ... ok
+test_comparable_aggregate_synthetic_only (test_benchmark.BenchmarkTests.test_comparable_aggregate_synthetic_only) ... ok
+test_drift_stops_implementation (test_benchmark.BenchmarkTests.test_drift_stops_implementation) ... ok
+test_metadata_adapter (test_benchmark.BenchmarkTests.test_metadata_adapter) ... ok
+test_modes_and_no_oracle (test_benchmark.BenchmarkTests.test_modes_and_no_oracle) ... ok
+test_oracles (test_benchmark.BenchmarkTests.test_oracles) ... ok
+test_plain_rejects_invented_source (test_benchmark.BenchmarkTests.test_plain_rejects_invented_source) ... ok
+test_report_evidence_gate (test_benchmark.BenchmarkTests.test_report_evidence_gate) ... ok
+test_report_not_run (test_benchmark.BenchmarkTests.test_report_not_run) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.145s
+
+OK
