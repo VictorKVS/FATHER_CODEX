@@ -1,0 +1,5 @@
+2026-12-08 — probe in development environment
+Docker: NOT_AVAILABLE (shutil.which("docker") returned None)
+Ollama: URLError <urlopen error [Errno 111] Connection refused> (GET localhost /api/tags, qwen3:8b)
+Live model calls and Docker candidate execution: NOT_RUN.
+Unit tests use explicitly marked test doubles, not model outputs.
