@@ -40,3 +40,25 @@ python agent.py verify --run runs/llm-01 --image python:3.10-slim
 - [Исходный профиль ALINA](https://github.com/VictorKVS/alina-knowledge-worker/blob/docs/alina-target-architecture-otus-01-30/docs/architecture/FATHER_CODEX_PROMPT_RAG_PROFILE_v0.1.md)
 - [FATHER Test Factory](../quality/test_factory/README.md) — общий каталог, интеграция ещё не реализована.
 Следующие ворота: подключить ALINA source-card export, независимый POLYGON oracle, эксперимент plain/prompt/prompt+RAG на 5 dev + 10 holdout, CMP03/IN01 после ревизии его BP/LLD/CI. Сейчас не изменяем CMP03 и OTUS MVP.
+
+## v0.2 — контролируемый эксперимент CODEX-MATH-002
+[Методика и ADR-004](docs/BENCHMARK.md) · [5 задач / 30 эталонов](labs/catalog.json) · [карточки](labs/sources.json).
+Сравниваем `plain`, `prompt` и `rag` в одном workflow. В двух первых RAG отключён намеренно; в третьем обязательны разрешённые источники. Новый код фиксирует digest установленной модели, версию Ollama, параметры и доступные серверные метрики; при смене идентичности останавливается. Реальный запрос требует локального сервера и уже установленной модели.
+```powershell
+python -m unittest discover -s tests -v
+ollama list
+python benchmark.py prepare --root runs/qwen-trial-01 --task LAB-BINARY-001 --mode rag --model qwen3:8b
+```
+После ручного ревью пакета и подстановки напечатанного SHA-256:
+```powershell
+python agent.py implement --run runs/qwen-trial-01/LAB-BINARY-001/rag --model qwen3:8b --approve <SHA-256>
+```
+Только на выделенном стенде с проверенным локальным Docker-образом и после ревью кандидата:
+```powershell
+python agent.py verify --run runs/qwen-trial-01/LAB-BINARY-001/rag --image python:3.10-slim
+python benchmark.py report --root runs/qwen-trial-01
+```
+Повторить для всех пяти задач и трёх режимов; для каждой новой серии/модели использовать отдельный root. Отчёт показывает NOT_RUN вместо выдуманных процентов. Общая доля успешных функциональных случаев рассчитывается лишь при 15 полных сопоставимых записях с одинаковыми моделью и образом Docker; она не доказывает сложность, безопасность, профессиональную компетентность или причинность RAG. Хеши и проверки отчёта не защищают от владельца, переписывающего все файлы; независимое ревью обязательно.
+
+[Фактические тесты v0.2](evidence/v0.2-tests.txt) · [Отчёт до запуска моделей](evidence/v0.2-unrun-report.json).
+Предыдущий `evidence/manifest.json` относится к v0.1 (коммит 0179137cd0facce01974138f5a35da356a0fa85e), не к обновлённому набору файлов. Текущий хеш-реестр — `evidence/v0.2-manifest.json`. Старые артефакты сохранены как история.
