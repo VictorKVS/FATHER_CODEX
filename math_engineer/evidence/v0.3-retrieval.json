@@ -1,0 +1,124 @@
+{
+  "corpus_sha256": "c244c5fbbde84401b944fa6f81878f10c52525d600cfd57acaa646f23e7f549b",
+  "gold_sha256": "d900e9ac90e1e017c849b2c8f90a01182012cf5933f706fc12d5d86fc4f969ea",
+  "k": 5,
+  "mean": {
+    "baseline": {
+      "precision": 0.32,
+      "recall": 1.0,
+      "rr": 1.0
+    },
+    "bm25": {
+      "precision": 0.32,
+      "recall": 1.0,
+      "rr": 1.0
+    }
+  },
+  "rows": [
+    {
+      "baseline": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "baseline_ids": [
+        "LAB-ASM-01",
+        "PY310-BISECT",
+        "PY310-SORT"
+      ],
+      "bm25": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "bm25_ids": [
+        "PY310-BISECT",
+        "LAB-ASM-01",
+        "PY310-SORT"
+      ],
+      "query": "binary search lower bound sorted array invariant алгоритм бинарный поиск"
+    },
+    {
+      "baseline": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "baseline_ids": [
+        "LAB-DEDUP-01"
+      ],
+      "bm25": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "bm25_ids": [
+        "LAB-DEDUP-01"
+      ],
+      "query": "stable deduplicate first occurrence order membership"
+    },
+    {
+      "baseline": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "baseline_ids": [
+        "LAB-BFS-01",
+        "PY310-DEQUE"
+      ],
+      "bm25": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "bm25_ids": [
+        "LAB-BFS-01",
+        "PY310-DEQUE"
+      ],
+      "query": "bfs shortest distance directed unweighted graph deque queue"
+    },
+    {
+      "baseline": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "baseline_ids": [
+        "LAB-UNION-01",
+        "PY310-SORT"
+      ],
+      "bm25": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "bm25_ids": [
+        "LAB-UNION-01",
+        "PY310-SORT"
+      ],
+      "query": "interval union sort merge overlap endpoint"
+    },
+    {
+      "baseline": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "baseline_ids": [
+        "PY310-HASH"
+      ],
+      "bm25": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "rr": 1.0
+      },
+      "bm25_ids": [
+        "PY310-HASH"
+      ],
+      "query": "sha256 hashlib hex chunks digest integrity incremental"
+    }
+  ],
+  "status": "DEV_ONLY / NOT_QUALIFIED"
+}
+
