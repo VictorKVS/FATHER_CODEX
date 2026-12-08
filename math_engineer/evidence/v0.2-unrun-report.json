@@ -1,0 +1,132 @@
+{
+  "aggregate": {},
+  "catalog_sha256": "aef881d5a86da027abb516ecf0cf86f69c0e649d38f3c40b94fd635c1d3ade24",
+  "comparable": false,
+  "corpus_sha256": "be3627117197b60529095786bfafd8618e46b6949fc88c6a74438da235b8ba22",
+  "experiment": "public-dev",
+  "limitations": "Local unsigned reports, not independent qualification; functional tests only. Repeat trials and review needed.",
+  "qualification": "NOT_QUALIFIED",
+  "rows": [
+    {
+      "mode": "plain",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-BINARY-001",
+      "total": 8
+    },
+    {
+      "mode": "prompt",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-BINARY-001",
+      "total": 8
+    },
+    {
+      "mode": "rag",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-BINARY-001",
+      "total": 8
+    },
+    {
+      "mode": "plain",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-DEDUP-002",
+      "total": 5
+    },
+    {
+      "mode": "prompt",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-DEDUP-002",
+      "total": 5
+    },
+    {
+      "mode": "rag",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-DEDUP-002",
+      "total": 5
+    },
+    {
+      "mode": "plain",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-BFS-003",
+      "total": 6
+    },
+    {
+      "mode": "prompt",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-BFS-003",
+      "total": 6
+    },
+    {
+      "mode": "rag",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-BFS-003",
+      "total": 6
+    },
+    {
+      "mode": "plain",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-UNION-004",
+      "total": 6
+    },
+    {
+      "mode": "prompt",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-UNION-004",
+      "total": 6
+    },
+    {
+      "mode": "rag",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-UNION-004",
+      "total": 6
+    },
+    {
+      "mode": "plain",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-SHA-005",
+      "total": 5
+    },
+    {
+      "mode": "prompt",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-SHA-005",
+      "total": 5
+    },
+    {
+      "mode": "rag",
+      "passed": null,
+      "qualification": "NOT_QUALIFIED",
+      "state": "NOT_RUN",
+      "task": "LAB-SHA-005",
+      "total": 5
+    }
+  ]
+}
+
