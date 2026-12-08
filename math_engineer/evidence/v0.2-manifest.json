@@ -1,0 +1,31 @@
+{
+  "version": "0.2",
+  "status": "NOT_QUALIFIED",
+  "signature": "NOT_SIGNED",
+  "files": {
+    ".gitignore": "303ed86cc12af012c25ede8a394b2bf9986559445a5f8938558a5ea4208df5e8",
+    "README.md": "a85bc62b080ee928119e3a9a32d9166426218b292248a766675f19049bdec053",
+    "agent.py": "1ed99d144bc7c02e72d688d94fc74847b8f9c9c802ef7940d771f42687e522ad",
+    "benchmark.py": "c2a5bc44915d41f43f70612f5be4c27b379c7286998379caee89e75bbf590a0c",
+    "docs/ARCHITECTURE.md": "7ed7dbef1303e5e4a41f230387eecd81959147bbfd1755823e988947ca621754",
+    "docs/BENCHMARK.md": "c55df10ed86a135cb093a347026b09f09180f82c6d0a21e3a9d288c16f275739",
+    "docs/TEST_PLAN.md": "4ae651a9442711580aa881271a61d8b8573c48f5bc9375ef738c1724e4617d04",
+    "evidence/demo.txt": "02c6b7e652639309ed7651332f0258a91b1e4d0f5f7e99607ff1e5209da8fcb1",
+    "evidence/green.txt": "3eb4e3bd0bd29b7639cb192adc597ed816c7cec8fbfcb0f2f32661dd439543cc",
+    "evidence/manifest.json": "e0854d80c02a9bebff54842f7ea0ddbc232fdb717a606719aaa9bbc23afbe287",
+    "evidence/mutant-red.txt": "9e47f874229f860e3be83f00a5e6d4e31a629f18f925762175be2db72e2520a3",
+    "evidence/red.txt": "b80fb8cb47826688c9cf83fa1e7e2a95ae72ca486690cd97fa02fba573a842eb",
+    "evidence/v0.2-runtime.txt": "6f5ac45f9f8540f3c3b26fdb4612529cbb932383d3640bb275cdb05dee9d7906",
+    "evidence/v0.2-tests.txt": "17eab328a1018609cefb2d2aa5072059b67123a037781e6426e21c299fecf575",
+    "evidence/v0.2-unrun-report.json": "39d2b97c9141e3d9dd930584e51d88632085d917d3a778f3622f6dc32118b82b",
+    "examples/cases.json": "de28fb00c5b066f19e39af36bf39c1e1fccb6cbad192b4b4d7b9ba98eb1ba630",
+    "examples/task.json": "0ce8e6dee0565a182e80b3f1df1fec556b108a66a7c1597e60b6a330859016e8",
+    "labs/catalog.json": "aef881d5a86da027abb516ecf0cf86f69c0e649d38f3c40b94fd635c1d3ade24",
+    "labs/sources.json": "be3627117197b60529095786bfafd8618e46b6949fc88c6a74438da235b8ba22",
+    "profiles/library-register.md": "1e371be56a65fc728265750d58b4d0c5ac1eec8976ecd3338f8b38661e3d622e",
+    "profiles/sources.json": "087da49f903b205d9455c35445a25a56e1090a13d0d774046616dc0ed84ebb82",
+    "profiles/system.txt": "556a559ffc1f9665e314e20f28e2685772dbde026071e5daa351a75d758a7333",
+    "tests/test_agent.py": "f2f4ccb63d2c96be8ae77f170d7b55b539f20a3f61db4b4c1e5f4794072cdb75",
+    "tests/test_benchmark.py": "883f3a732a4fc5215fa0c6eec3174b528d83c17deddc03588be2bf0ecc9c2f43"
+  }
+}
